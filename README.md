@@ -52,9 +52,9 @@ This project allows users to manage accounts and perform financial transactions 
 ## 📂 API Endpoints
 
 🏦 Account
--POST /account/create-account – Create a new bank account
--GET /account/{accountNumber} – Get account details
--GET /account/my-accounts – Get all accounts of logged-in user
+- POST /account/create-account – Create a new bank account
+- GET /account/{accountNumber} – Get account details
+- GET /account/my-accounts – Get all accounts of logged-in user
 
 ### Authentication
 - POST /register
