@@ -7,6 +7,7 @@ import com.Omar.Mini_Bank_Simulator.model.Account;
 import com.Omar.Mini_Bank_Simulator.model.User;
 import com.Omar.Mini_Bank_Simulator.repo.AccountRepo;
 import com.Omar.Mini_Bank_Simulator.repo.UserRepo;
+import com.Omar.Mini_Bank_Simulator.utils.GenerateRandomAccountNumber;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
@@ -23,13 +24,16 @@ public class AccountService {
     @Autowired
     AuthService authService;
 
+    @Autowired
+    GenerateRandomAccountNumber generateAccountNumber;
+
     public Account createAccount(User user) {
 
         if(user == null) {
             throw new UnauthorizedException("UnAuthorized");
         }
 
-        String accountNumber = generateAccountNumber();
+        String accountNumber = generateAccountNumber.generateAccountNumber();
 
         Account account = new Account();
         account.setUser(user);
@@ -38,17 +42,6 @@ public class AccountService {
 
         return accountRepo.save(account);
 
-    }
-
-
-    private String generateAccountNumber() {
-        String accountNumber;
-
-        do {
-            accountNumber = "1000" + (int)(Math.random() * 900000); // Example: 1000456789
-        } while (accountRepo.existsByAccountNumber(accountNumber));
-
-        return accountNumber;
     }
 
     public List<Account> getAllAccounts() {
